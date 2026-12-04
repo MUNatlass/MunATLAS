@@ -1,0 +1,1259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Find Model UN conferences across India, list your MUN, and share circuit tea.">
+<meta property="og:title" content="MUN Sabha">
+<meta property="og:description" content="Find Model UN conferences across India, list your MUN, and share circuit tea.">
+<title>MUN Sabha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: sticky navy bar with page links → one page shown at a time (Home, Browse, Guide, Tea Vlog, Host), each strewn with draggable die-cut stickers */
+:root{
+  --paper:#EDF0F5; --surface:#FFFFFF; --surface-2:#F5F7FA;
+  --ink:#0C2748; --ink-2:#4B5C75; --line:#D3DBE6;
+  --navy:#0B2F5B; --navy-ink:#FFFFFF; --bar:#0B2F5B;
+  --marigold:#F5B337; --coral:#F07467; --mint:#53C4A2; --lilac:#A897F0; --sky:#86BEF2; --pink:#F6A6C8;
+  --sticker-edge:#FFFFFF; --shadow:rgba(12,39,72,.18);
+  --f-display:"Fraunces", Georgia, "Times New Roman", serif;
+  --f-sticker:"Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --f-body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0A1627; --surface:#12233B; --surface-2:#172B46;
+  --ink:#E8EEF8; --ink-2:#A2B2C9; --line:#25395A;
+  --navy:#8EC0F5; --navy-ink:#0A1627; --bar:#06101F;
+  --shadow:rgba(0,0,0,.45); color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#0A1627; --surface:#12233B; --surface-2:#172B46;
+  --ink:#E8EEF8; --ink-2:#A2B2C9; --line:#25395A;
+  --navy:#8EC0F5; --navy-ink:#0A1627; --bar:#06101F;
+  --shadow:rgba(0,0,0,.45); color-scheme:dark;
+}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+body{
+  background:var(--paper); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.6;
+  background-image:radial-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1.2px,transparent 1.3px);
+  background-size:22px 22px;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bar)}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:2px;border-radius:6px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.08;letter-spacing:-.01em}
+.eyebrow{font-family:var(--f-sticker);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;color:var(--navy)}
+
+/* header */
+header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bar);color:#fff}
+.bar .wrap{display:flex;align-items:center;gap:20px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0}
+.brand-mark{width:42px;height:42px;border-radius:12px;background:var(--marigold);display:grid;place-items:center;transform:rotate(-6deg);border:3px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.brand b{font-family:var(--f-display);font-size:1.35rem;display:block;line-height:1}
+.brand small{font-family:var(--f-sticker);letter-spacing:.16em;font-size:.62rem;text-transform:uppercase;opacity:.8}
+nav.links{display:flex;gap:6px;margin-left:auto}
+nav.links a{text-decoration:none;font-weight:600;font-size:.95rem;padding:7px 13px;border-radius:999px;opacity:.85}
+nav.links a:hover{opacity:1;background:rgba(255,255,255,.1)}
+nav.links a[aria-current="page"]{opacity:1;background:var(--marigold);color:#0C2748;transform:rotate(-2deg);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.shortlist-btn{display:flex;align-items:center;gap:8px;background:transparent;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 8px 7px 14px;cursor:pointer;color:#fff;font-weight:700;flex-shrink:0}
+.shortlist-btn:hover{border-color:#fff}
+.count{background:var(--marigold);color:#0C2748;border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:.85rem;font-variant-numeric:tabular-nums}
+.count.bump{animation:bump .4s}
+@keyframes bump{40%{transform:scale(1.35) rotate(-8deg)}}
+.bar .tabbar{display:none}
+@media (max-width:900px){
+  nav.links{display:none}.shortlist-btn{margin-left:auto}
+  .bar .tabbar{display:flex;gap:6px;overflow-x:auto;padding-block:0 10px;scrollbar-width:none}
+  .tabbar a{flex-shrink:0;text-decoration:none;font-weight:700;font-size:.88rem;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.1)}
+  .tabbar a[aria-current="page"]{background:var(--marigold);color:#0C2748}
+}
+
+/* pages */
+.page{animation:pagein .35s ease}
+@keyframes pagein{from{opacity:.4;transform:translateY(8px)}}
+.page-hero{padding-block:52px 10px;position:relative}
+.page-hero h1{font-size:clamp(2.3rem,5vw,3.6rem);font-weight:800;margin-top:10px}
+.page-hero p{color:var(--ink-2);max-width:60ch;margin:12px 0 0;font-size:1.05rem}
+section.block{padding-block:40px;position:relative}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.sec-head h2{font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:800;margin-top:6px}
+.more-link{font-weight:700;color:var(--navy);text-decoration:none;border-bottom:2px solid var(--marigold)}
+
+/* hero */
+.hero{position:relative;padding-block:56px 70px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:48px;align-items:start}
+@media (max-width:980px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(2.5rem,6vw,4.6rem);font-weight:800;margin:14px 0 20px;position:relative}
+.hero h1 .hl{position:relative;white-space:nowrap;z-index:0}
+.hero h1 .hl::after{content:"";position:absolute;left:-4px;right:-4px;bottom:.08em;height:.32em;background:var(--marigold);opacity:.55;z-index:-1;border-radius:4px;transform:skew(-8deg)}
+.lede{max-width:60ch;color:var(--ink-2);font-size:1.1rem;margin:0 0 28px}
+.searchbox{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:10px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.9fr) auto;gap:6px;box-shadow:0 10px 30px -18px var(--shadow)}
+.searchbox input,.searchbox select{border:0;background:transparent;padding:12px 14px;border-radius:10px;min-width:0;width:100%}
+.searchbox input:focus,.searchbox select:focus{background:var(--surface-2);outline:none}
+.searchbox select{cursor:pointer}
+.searchbox .sep{border-left:1.5px solid var(--line)}
+@media (max-width:720px){.searchbox{grid-template-columns:minmax(0,1fr)}.searchbox .sep{border-left:0;border-top:1.5px solid var(--line)}}
+.btn{background:var(--navy);color:var(--navy-ink);border:0;border-radius:12px;padding:12px 20px;font-weight:700;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn.sun{background:var(--marigold);color:#0C2748}
+.chips{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.chips .lbl{color:var(--ink-2);font-size:.9rem;margin-right:2px}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 15px;font-weight:600;font-size:.9rem;cursor:pointer;transition:transform .15s}
+.chip:hover{transform:translateY(-2px) rotate(-1deg);border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sticker-hint{font-family:var(--f-sticker);font-size:.78rem;color:var(--ink-2);margin-top:14px;display:flex;align-items:center;gap:6px}
+
+/* snapshot */
+.snap{background:var(--surface);border:1.5px solid var(--line);border-radius:22px;padding:26px;position:relative;box-shadow:0 18px 40px -26px var(--shadow)}
+.snap h2{font-size:1.45rem;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--surface-2);border-radius:14px;padding:16px}
+.stat b{font-family:var(--f-display);font-size:2.2rem;display:block;line-height:1;font-variant-numeric:tabular-nums;color:var(--navy)}
+.stat span{font-size:.85rem;color:var(--ink-2)}
+.snap h3{font-size:1.15rem;margin:24px 0 10px}
+.dl-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.dl-list li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.dl-list li:last-child{border:0}
+.dl-list button{background:none;border:0;padding:0;text-align:left;cursor:pointer;font-weight:600}
+.dl-list button:hover{text-decoration:underline}
+.days{font-family:var(--f-sticker);font-weight:800;font-size:.8rem;white-space:nowrap;padding:2px 9px;border-radius:999px;background:var(--surface-2);font-variant-numeric:tabular-nums}
+.days.hot{background:var(--coral);color:#fff}
+
+/* stickers */
+.sticker{position:absolute;z-index:5;cursor:grab;touch-action:none;user-select:none;filter:drop-shadow(0 6px 6px var(--shadow));transform:rotate(var(--rot,0deg));transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.sticker:hover{transform:rotate(var(--rot,0deg)) scale(1.08)}
+.sticker.dragging{cursor:grabbing;transition:none;filter:drop-shadow(0 16px 14px var(--shadow));z-index:30}
+.sticker svg{display:block;width:100%;height:auto;pointer-events:none}
+.s-globe{width:118px;top:-26px;right:2%;--rot:-10deg}
+.s-order{width:150px;bottom:-96px;right:4%;--rot:-8deg}
+.s-chai{width:84px;bottom:-104px;right:34%;--rot:8deg}
+.s-star{width:128px;top:-40px;right:-26px;--rot:12deg}
+.s-placard{width:150px;bottom:-60px;right:2%;--rot:-5deg}
+.ph-sticker{right:4%;top:40px}
+.ph-gavel{width:110px;--rot:14deg}
+.ph-stamp{width:180px;--rot:-9deg}
+.ph-vibe{width:160px;--rot:7deg}
+.ph-globe{width:120px;--rot:-8deg}
+@media (max-width:980px){.s-globe{right:6px;top:0;width:90px}.s-chai{display:none}.s-star{right:6px;top:-30px;width:100px}.s-order{display:none}.s-placard{bottom:-46px;width:120px}}
+@media (max-width:760px){.ph-sticker{display:none}}
+
+/* cards */
+.result-meta{color:var(--ink-2);font-size:.92rem;margin-bottom:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.result-meta button{background:none;border:0;color:var(--navy);font-weight:700;cursor:pointer;padding:0;text-decoration:underline}
+.sample-note{font-size:.8rem;background:var(--surface);border:1px dashed var(--line);border-radius:999px;padding:3px 11px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.filters input,.filters select{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-width:0}
+.filters input{flex:1 1 240px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
+@media (max-width:400px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px;position:relative;transition:transform .2s, box-shadow .2s;min-width:0}
+.card:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 18px 30px -20px var(--shadow)}
+.card-top{display:flex;gap:14px;align-items:flex-start}
+.date{flex-shrink:0;width:60px;text-align:center;border-radius:12px;background:var(--c,var(--sky));color:#0C2748;padding:6px 0 7px;border:3px solid var(--sticker-edge);box-shadow:0 3px 8px var(--shadow);transform:rotate(-3deg)}
+.date b{display:block;font-family:var(--f-display);font-size:1.6rem;line-height:1}
+.date small{font-family:var(--f-sticker);font-weight:800;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+.card h3{font-size:1.28rem;line-height:1.15}
+.where{font-size:.88rem;color:var(--ink-2);margin-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.76rem;font-weight:700;padding:3px 9px;border-radius:7px;background:var(--surface-2);border:1px solid var(--line)}
+.tag.desi{background:color-mix(in srgb,var(--marigold) 28%,var(--surface));border-color:transparent}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:12px;border-top:1px dashed var(--line);font-size:.86rem}
+.facts span.k{color:var(--ink-2);display:block;font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.facts b{font-variant-numeric:tabular-nums}
+.card-actions{display:flex;gap:8px;margin-top:auto}
+.card-actions .btn{flex:1;padding:10px 14px}
+.heart{width:44px;flex-shrink:0;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;cursor:pointer;display:grid;place-items:center}
+.heart svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2}
+.heart[aria-pressed="true"]{background:var(--coral);border-color:var(--coral)}
+.heart[aria-pressed="true"] svg{fill:#fff;stroke:#fff}
+.badge{position:absolute;top:-12px;right:16px;font-family:var(--f-sticker);font-weight:800;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:9px;border:3px solid var(--sticker-edge);box-shadow:0 4px 8px var(--shadow);transform:rotate(6deg);color:#0C2748}
+.badge.free{background:var(--marigold)}
+.badge.soon{background:var(--coral);color:#fff;transform:rotate(-5deg)}
+.badge.first{background:var(--mint)}
+.badge.mine{background:var(--lilac)}
+.badge.closed{background:var(--line);color:var(--ink-2)}
+.empty{text-align:center;padding:50px 20px;border:2px dashed var(--line);border-radius:20px;color:var(--ink-2)}
+.empty b{font-family:var(--f-display);font-size:1.5rem;color:var(--ink);display:block;margin-bottom:6px}
+
+/* home tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.tile{position:relative;display:flex;flex-direction:column;gap:8px;text-decoration:none;background:var(--c);color:#0C2748;border-radius:22px;padding:24px 24px 26px;min-height:190px;border:4px solid var(--sticker-edge);box-shadow:0 10px 24px -14px var(--shadow);transition:transform .2s}
+.tile:nth-child(odd){transform:rotate(-1deg)}
+.tile:nth-child(even){transform:rotate(1deg)}
+.tile:hover{transform:rotate(0) translateY(-4px)}
+.tile h3{font-size:1.6rem}
+.tile p{margin:0;font-size:.95rem;max-width:30ch}
+.tile .go{margin-top:auto;font-family:var(--f-sticker);font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+
+/* guide */
+.guide-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+@media (max-width:900px){.guide-grid{grid-template-columns:minmax(0,1fr)}}
+.committee{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 0;border-bottom:1.5px solid var(--line)}
+.committee:first-child{padding-top:0}
+.committee h3{font-size:1.15rem}
+.committee p{grid-column:1/-1;margin:0;color:var(--ink-2);font-size:.93rem}
+.lvl{display:flex;gap:4px;align-items:center}
+.lvl i{width:10px;height:10px;border-radius:50%;background:var(--line);display:inline-block}
+.lvl i.on{background:var(--coral)}
+.glossary{background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:22px;align-self:start}
+.glossary h3{font-size:1.25rem;margin-bottom:8px}
+.glossary dl{margin:0}
+.glossary dt{font-weight:800;margin-top:12px;font-size:.95rem}
+.glossary dd{margin:2px 0 0;color:var(--ink-2);font-size:.9rem}
+
+/* tea vlog */
+.tea-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
+@media (max-width:960px){.tea-layout{grid-template-columns:minmax(0,1fr)}}
+.brewing{position:relative;text-align:center;padding:56px 24px 48px;border:2.5px dashed var(--line);border-radius:26px;background:var(--surface)}
+.brewing .cup{width:150px;margin:0 auto 10px;filter:drop-shadow(0 8px 8px var(--shadow));transform:rotate(-6deg)}
+.brewing .cup svg{width:100%;height:auto;display:block}
+.brewing h2{font-size:clamp(2rem,4vw,2.8rem);font-weight:800}
+.brewing h2 em{font-style:italic;color:var(--coral)}
+.brewing p{color:var(--ink-2);max-width:42ch;margin:10px auto 22px}
+.steam path{animation:steam 2.4s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:.4s}.steam path:nth-child(3){animation-delay:.8s}
+@keyframes steam{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-5px)}}
+.composer{background:var(--surface);border:1.5px solid var(--line);border-radius:22px;padding:22px;display:grid;gap:12px;position:sticky;top:96px}
+.composer h3{font-size:1.4rem}
+.composer .note{font-size:.82rem;color:var(--ink-2);margin:0}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label{font-size:.8rem;font-weight:700;color:var(--ink-2)}
+.field input,.field select,.field textarea{border:1.5px solid var(--line);background:var(--surface-2);border-radius:10px;padding:10px 12px;width:100%;min-width:0}
+.field textarea{resize:vertical;min-height:110px}
+.swatches{display:flex;gap:8px}
+.swatches label{width:30px;height:30px;border-radius:50%;background:var(--c);border:3px solid var(--sticker-edge);box-shadow:0 2px 5px var(--shadow);cursor:pointer;position:relative}
+.swatches input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.swatches label:has(input:checked){outline:3px solid var(--ink);outline-offset:2px}
+.swatches label:has(input:focus-visible){outline:3px solid var(--marigold)}
+.form-msg{font-weight:700;font-size:.9rem;min-height:1.4em;margin:0}
+.form-msg.ok{color:var(--mint)}
+.form-msg.err{color:var(--coral)}
+.feed{display:grid;gap:22px}
+.tpost{background:var(--surface);border:1.5px solid var(--line);border-radius:22px;overflow:hidden;scroll-margin-top:100px}
+.tpost.flash{animation:flash 1.6s}
+@keyframes flash{30%{box-shadow:0 0 0 4px var(--marigold)}}
+.tpost .cover{background:var(--c);padding:30px 24px;display:flex;align-items:center;justify-content:center;min-height:140px}
+.tpost .cover span{font-family:var(--f-display);font-weight:800;font-size:clamp(1.6rem,4vw,2.4rem);color:#0C2748;transform:rotate(-3deg);background:#fff;padding:2px 16px;border-radius:10px;box-shadow:0 4px 0 rgba(12,39,72,.25);text-align:center;overflow-wrap:anywhere}
+.tpost .body{padding:20px 22px 8px;display:grid;gap:10px}
+.byline{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--ink-2)}
+.byline img{width:30px;height:30px;border-radius:50%}
+.byline b{color:var(--ink)}
+.tpost h3{font-size:1.45rem}
+.tpost .text{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ptag{justify-self:start;font-family:var(--f-sticker);font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:7px;background:var(--surface-2);border:1px solid var(--line)}
+.actions{display:flex;gap:6px;padding:10px 14px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.act{display:inline-flex;align-items:center;gap:7px;background:transparent;border:0;border-radius:10px;padding:8px 12px;cursor:pointer;font-weight:700;font-size:.9rem;color:var(--ink-2)}
+.act:hover{background:var(--surface-2);color:var(--ink)}
+.act svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.act.liked{color:var(--coral)}
+.act.liked svg{fill:var(--coral);stroke:var(--coral)}
+.act.liked svg{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.3)}}
+.act .n{font-variant-numeric:tabular-nums}
+.act.del{margin-left:auto}
+.comments{padding:4px 22px 20px;display:grid;gap:12px;border-top:1px dashed var(--line);background:var(--surface-2)}
+.cmt{display:flex;gap:10px;align-items:flex-start;padding-top:12px}
+.cmt img{width:28px;height:28px;border-radius:50%;flex-shrink:0}
+.cmt .bubble{background:var(--surface);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:8px 12px;font-size:.92rem;min-width:0;overflow-wrap:anywhere}
+.cmt .bubble b{font-size:.82rem;display:block}
+.cmt .bubble small{color:var(--ink-2);font-weight:500;margin-left:6px}
+.cmt-form{display:flex;gap:8px}
+.cmt-form input{flex:1;min-width:0;border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px}
+.status-line{font-size:.85rem;color:var(--ink-2);margin:0 0 14px;display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mint)}
+.dot.off{background:var(--marigold)}
+
+/* host */
+.host{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:36px;align-items:start}
+@media (max-width:900px){.host{grid-template-columns:minmax(0,1fr)}}
+.host-form{background:var(--surface);border:1.5px solid var(--line);border-radius:22px;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.host-form .full{grid-column:1/-1}
+.host-form .field textarea{min-height:70px}
+@media (max-width:560px){.host-form{grid-template-columns:minmax(0,1fr)}}
+.host ul{padding-left:20px;color:var(--ink-2)}
+.host li{margin-bottom:6px}
+
+footer{padding-block:36px 56px;color:var(--ink-2);font-size:.88rem;border-top:1.5px solid var(--line);margin-top:60px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer nav{display:flex;gap:16px;flex-wrap:wrap}
+footer nav a{font-weight:600}
+
+/* dialog & drawer */
+dialog{border:0;border-radius:22px;padding:0;max-width:min(620px,calc(100vw - 32px));width:100%;background:var(--surface);color:var(--ink);box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(6,16,31,.55);backdrop-filter:blur(3px)}
+.dlg-head{padding:24px 24px 0;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.dlg-head h2{font-size:1.7rem}
+.x{background:var(--surface-2);border:0;border-radius:10px;width:38px;height:38px;cursor:pointer;font-size:1.2rem;flex-shrink:0}
+.dlg-body{padding:16px 24px 24px;display:grid;gap:16px}
+.dlg-body .facts{grid-template-columns:repeat(3,1fr)}
+@media (max-width:520px){.dlg-body .facts{grid-template-columns:1fr 1fr}}
+.dlg-actions{display:flex;gap:10px;flex-wrap:wrap}
+.drawer{margin:0 0 0 auto;height:100%;max-height:100%;max-width:min(420px,100vw);border-radius:22px 0 0 22px}
+.sl-item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
+.sl-item b{display:block}
+.sl-item small{color:var(--ink-2)}
+.socials{display:flex;flex-wrap:wrap;gap:6px}
+.soc{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;padding:5px 11px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);text-decoration:none;cursor:pointer;color:var(--ink);max-width:100%;overflow-wrap:anywhere}
+.soc:hover{border-color:var(--ink);transform:rotate(-1deg)}
+.soc svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;flex-shrink:0}
+.heart.unlist{color:var(--ink-2)}
+.heart.unlist:hover{border-color:var(--coral);color:var(--coral)}
+.heart.confirming,.btn.confirming{width:auto;padding:0 10px;font-size:.78rem;font-weight:700;background:var(--coral);color:#fff;border-color:var(--coral)}
+.btn.danger{color:var(--coral);border-color:color-mix(in srgb,var(--coral) 45%,var(--line))}
+.mine-box{margin-top:22px;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:18px}
+.mine-box h3{font-size:1.2rem;margin-bottom:4px}
+.muted{color:var(--ink-2);font-size:.88rem;margin:0}
+fieldset.socials-set{border:1.5px dashed var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0;min-width:0}
+fieldset.socials-set legend{font-weight:800;font-size:.85rem;padding:0 6px}
+@media (max-width:560px){fieldset.socials-set{grid-template-columns:minmax(0,1fr)}}
+.delc{background:none;border:0;color:var(--ink-2);cursor:pointer;font-size:.75rem;font-weight:700;margin-left:8px;padding:0;text-decoration:underline}
+.more-cmts{background:none;border:0;color:var(--navy);font-weight:700;cursor:pointer;padding:12px 0 0;text-align:left;justify-self:start}
+.admin-chip{display:inline-flex;align-items:center;gap:6px;background:var(--mint);color:#0C2748;font-family:var(--f-sticker);font-weight:800;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;text-decoration:none;border:2px solid #fff;transform:rotate(-3deg);flex-shrink:0}
+.admin-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:860px){.admin-grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1.5px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:14px;min-width:0}
+.panel h2{font-size:1.5rem}
+.row-btns{display:flex;gap:10px;flex-wrap:wrap}
+.role{justify-self:start;font-family:var(--f-sticker);font-weight:800;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;padding:4px 11px;border-radius:8px}
+.role.yes{background:var(--mint);color:#0C2748}
+.role.no{background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line)}
+.inline-form{display:flex;gap:8px;flex-wrap:wrap}
+.inline-form input{flex:1 1 200px;min-width:0;border:1.5px solid var(--line);background:var(--surface-2);border-radius:10px;padding:10px 12px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);opacity:0;background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-weight:700;z-index:100;transition:.25s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.50.0/dist/umd/supabase.js"></script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="MUN Sabha home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0C2748" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>
+      </span>
+      <span><b>MUN Sabha</b><small>Indian circuit finder</small></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#browse" data-nav="browse">Browse MUNs</a>
+      <a href="#tea" data-nav="tea">Tea Vlog</a>
+      <a href="#guide" data-nav="guide">Delegate Guide</a>
+      <a href="#host" data-nav="host">Host / List MUN</a>
+    </nav>
+    <a class="admin-chip" id="adminChip" href="#admin" hidden>Admin</a>
+    <button class="shortlist-btn" id="openShortlist" type="button">Shortlist <span class="count" id="slCount">0</span></button>
+  </div>
+  <div class="wrap tabbar" aria-label="Pages">
+    <a href="#home" data-nav="home">Home</a>
+    <a href="#browse" data-nav="browse">Browse</a>
+    <a href="#tea" data-nav="tea">Tea Vlog</a>
+    <a href="#guide" data-nav="guide">Guide</a>
+    <a href="#host" data-nav="host">Host</a>
+  </div>
+</header>
+
+<main>
+<!-- ================= HOME ================= -->
+<div class="page" data-page="home">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div style="position:relative">
+        <span class="eyebrow">2026–27 Indian MUN circuit</span>
+        <h1>Find the right Model UN in <span class="hl">every</span> Indian city.</h1>
+        <p class="lede">Upcoming conferences from Delhi NCR, Mumbai and Bengaluru to Jaipur, Kochi, Guwahati, Indore and IST online circuits. Compare UN organs, AIPPM and Lok Sabha, delegate fees in ₹, and registration deadlines.</p>
+        <form class="searchbox" id="heroSearch" role="search">
+          <input id="hq" type="search" placeholder="Search conference, committee or city" aria-label="Search">
+          <select id="hcity" class="sep" aria-label="City"></select>
+          <select id="hformat" class="sep" aria-label="Format">
+            <option value="">Any format</option><option>Offline</option><option>Online</option><option>Hybrid</option>
+          </select>
+          <button class="btn" type="submit">Search MUNs</button>
+        </form>
+        <div class="chips" role="group" aria-label="Quick filters">
+          <span class="lbl">Quick filters:</span>
+          <button class="chip" type="button" data-quick="soon">Closing soon</button>
+          <button class="chip" type="button" data-quick="online">Online (IST)</button>
+          <button class="chip" type="button" data-quick="free">Free entry</button>
+          <button class="chip" type="button" data-quick="budget">Under ₹1,500</button>
+          <button class="chip" type="button" data-quick="desi">AIPPM &amp; Lok Sabha</button>
+        </div>
+        <p class="sticker-hint">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11V5a2 2 0 0 1 4 0v5m0-1a2 2 0 0 1 4 0v2m0-1a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-3-5a2 2 0 0 1 3-2l2 2"/></svg>
+          Psst, the stickers peel. Drag them anywhere.
+        </p>
+        <div class="sticker s-globe" data-sticker="globe"></div>
+        <div class="sticker s-order" data-sticker="order"></div>
+        <div class="sticker s-chai" data-sticker="chai"></div>
+      </div>
+      <aside class="snap" aria-label="Indian circuit snapshot">
+        <div class="sticker s-star" data-sticker="star"></div>
+        <h2>Indian Circuit Snapshot</h2>
+        <div class="stats">
+          <div class="stat"><b id="stActive">0</b><span>Open for registration</span></div>
+          <div class="stat"><b id="stCities">0</b><span>Indian cities covered</span></div>
+          <div class="stat"><b id="stComm">0</b><span>Listed committees</span></div>
+          <div class="stat"><b id="stBudget">0</b><span>Under ₹1,500</span></div>
+        </div>
+        <h3>Nearest deadlines</h3>
+        <ul class="dl-list" id="deadlines"></ul>
+        <div class="sticker s-placard" data-sticker="placard"></div>
+      </aside>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">Spotlight circuit</span><h2>Closing soonest</h2></div>
+        <a class="more-link" href="#browse">See all conferences →</a>
+      </div>
+      <div class="grid" id="featured"></div>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Around the Sabha</span><h2>Where to next?</h2></div></div>
+      <div class="tiles">
+        <a class="tile" href="#tea" style="--c:var(--marigold)"><span class="eyebrow" style="color:#0C2748">Community</span><h3>Tea Vlog</h3><p>Stories, tips and hot takes from delegates. Like, comment and share.</p><span class="go">Pour a cup →</span></a>
+        <a class="tile" href="#guide" style="--c:var(--sky)"><span class="eyebrow" style="color:#0C2748">Learn</span><h3>Delegate Guide</h3><p>Committee types from UNGA to AIPPM, and the floor vocabulary you'll hear.</p><span class="go">Read the guide →</span></a>
+        <a class="tile" href="#host" style="--c:var(--pink)"><span class="eyebrow" style="color:#0C2748">Organisers</span><h3>Host / List MUN</h3><p>Put your conference on the map in under a minute.</p><span class="go">List your MUN →</span></a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= BROWSE ================= -->
+<div class="page" data-page="browse" hidden>
+  <div class="wrap page-hero">
+    <div class="sticker ph-sticker ph-globe" data-sticker="globe"></div>
+    <span class="eyebrow">Browse MUNs</span>
+    <h1>Upcoming conferences</h1>
+    <p>Filter by city, format, fee and committee. Tap the heart to shortlist.</p>
+  </div>
+  <section class="block" style="padding-top:20px">
+    <div class="wrap">
+      <div class="filters">
+        <input id="q" type="search" placeholder="Search conference, committee or city" aria-label="Search">
+        <select id="city" aria-label="City"></select>
+        <select id="format" aria-label="Format"><option value="">Any format</option><option>Offline</option><option>Online</option><option>Hybrid</option></select>
+        <select id="sort" aria-label="Sort"><option value="deadline">Deadline, soonest</option><option value="date">Conference date</option><option value="fee">Fee, low to high</option></select>
+      </div>
+      <div class="chips" role="group" aria-label="Quick filters" style="margin:0 0 20px">
+        <button class="chip" type="button" data-chip="soon" aria-pressed="false">Closing soon</button>
+        <button class="chip" type="button" data-chip="online" aria-pressed="false">Online (IST)</button>
+        <button class="chip" type="button" data-chip="free" aria-pressed="false">Free entry</button>
+        <button class="chip" type="button" data-chip="budget" aria-pressed="false">Under ₹1,500</button>
+        <button class="chip" type="button" data-chip="desi" aria-pressed="false">AIPPM &amp; Lok Sabha</button>
+        <button class="chip" type="button" data-chip="first" aria-pressed="false">First-timer friendly</button>
+      </div>
+      <div class="result-meta"><span id="resultCount"></span><button type="button" id="clearAll" hidden>Clear filters</button><span class="sample-note">Includes sample listings for demo</span></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= TEA VLOG ================= -->
+<div class="page" data-page="tea" hidden>
+  <div class="wrap page-hero">
+    <div class="sticker ph-sticker ph-vibe" data-sticker="vibe"></div>
+    <span class="eyebrow">Tea vlog</span>
+    <h1>Notes from the circuit</h1>
+    <p>Conference stories, prep tips and committee tea, written by delegates. Post yours, like the ones you love, and pass them on.</p>
+  </div>
+  <section class="block" style="padding-top:24px">
+    <div class="wrap tea-layout">
+      <div>
+        <p class="status-line" id="teaStatus"><span class="dot off"></span>Connecting to the database…</p>
+        <div class="brewing" id="brewing">
+          <div class="cup" aria-hidden="true">
+            <svg viewBox="0 0 160 170">
+              <g class="steam" fill="none" stroke-linecap="round">
+                <path d="M58 48c-8-10 8-16 0-30" stroke="#fff" stroke-width="10"/><path d="M80 48c-8-10 8-16 0-30" stroke="#fff" stroke-width="10"/><path d="M102 48c-8-10 8-16 0-30" stroke="#fff" stroke-width="10"/>
+              </g>
+              <g class="steam" fill="none" stroke-linecap="round">
+                <path d="M58 48c-8-10 8-16 0-30" stroke="#0C2748" stroke-width="4"/><path d="M80 48c-8-10 8-16 0-30" stroke="#0C2748" stroke-width="4"/><path d="M102 48c-8-10 8-16 0-30" stroke="#0C2748" stroke-width="4"/>
+              </g>
+              <g stroke="#fff" stroke-width="10" stroke-linejoin="round"><path d="M24 66h112l-16 90a10 10 0 0 1-10 8H50a10 10 0 0 1-10-8z" fill="#E08A4F"/><rect x="18" y="56" width="124" height="16" rx="4" fill="#F5B337"/></g>
+              <path d="M24 66h112l-16 90a10 10 0 0 1-10 8H50a10 10 0 0 1-10-8z" fill="#E08A4F"/><rect x="18" y="56" width="124" height="16" rx="4" fill="#F5B337"/>
+              <path d="M36 98h88" stroke="#B9652F" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/>
+              <text x="80" y="134" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="20" fill="#fff">chai</text>
+            </svg>
+          </div>
+          <h2>The tea is <em>brewing</em>.</h2>
+          <p>No posts yet. Be the first to spill some circuit tea: a conference recap, a chair's tip, or the moment your bloc fell apart.</p>
+          <button class="btn sun" type="button" id="addYours">Add yours</button>
+        </div>
+        <div class="feed" id="feed"></div>
+      </div>
+      <form class="composer" id="composer" novalidate>
+        <span class="eyebrow">Add yours</span>
+        <h3>Spill the tea</h3>
+        <div class="field"><label for="t-name">Your name</label><input id="t-name" maxlength="40" placeholder="e.g. Ananya, Delegate of Japan" autocomplete="nickname"></div>
+        <div class="field"><label for="t-title">Title</label><input id="t-title" maxlength="90" placeholder="e.g. My first AIPPM survived"></div>
+        <div class="field"><label for="t-cover">Cover word or phrase</label><input id="t-cover" maxlength="24" placeholder="e.g. Order!"></div>
+        <div class="field"><label for="t-tag">Topic</label>
+          <select id="t-tag"><option>Conference recap</option><option>Prep tips</option><option>Committee tea</option><option>First-timer story</option><option>Chair's corner</option></select></div>
+        <div class="field"><label>Cover colour</label>
+          <div class="swatches" role="radiogroup" aria-label="Cover colour">
+            <label style="--c:var(--marigold)"><input type="radio" name="t-color" value="marigold" checked aria-label="Marigold"></label>
+            <label style="--c:var(--coral)"><input type="radio" name="t-color" value="coral" aria-label="Coral"></label>
+            <label style="--c:var(--mint)"><input type="radio" name="t-color" value="mint" aria-label="Mint"></label>
+            <label style="--c:var(--sky)"><input type="radio" name="t-color" value="sky" aria-label="Sky"></label>
+            <label style="--c:var(--lilac)"><input type="radio" name="t-color" value="lilac" aria-label="Lilac"></label>
+            <label style="--c:var(--pink)"><input type="radio" name="t-color" value="pink" aria-label="Pink"></label>
+          </div></div>
+        <div class="field"><label for="t-body">Your post</label><textarea id="t-body" maxlength="2000" placeholder="What happened, what you learned, what you'd tell the next delegate."></textarea></div>
+        <p class="form-msg" id="teaMsg" aria-live="polite"></p>
+        <button class="btn" type="submit" id="teaSubmit">Post to Tea Vlog</button>
+        <p class="note" id="teaNote"></p>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- ================= GUIDE ================= -->
+<div class="page" data-page="guide" hidden>
+  <div class="wrap page-hero">
+    <div class="sticker ph-sticker ph-gavel" data-sticker="gavel"></div>
+    <span class="eyebrow">Delegate guide</span>
+    <h1>Pick your committee</h1>
+    <p>Indian MUNs mix UN organs with Indian parliamentary formats. Here is what to expect in each, from easiest to most intense.</p>
+  </div>
+  <section class="block">
+    <div class="wrap guide-grid">
+      <div id="committees"></div>
+      <div class="glossary">
+        <h3>Floor vocabulary</h3>
+        <dl>
+          <dt>Point of Order</dt><dd>Raised when the chair or a delegate breaks procedure. Not for disagreeing with someone's argument.</dd>
+          <dt>Point of Information</dt><dd>A question to a speaker who has yielded to points after their speech.</dd>
+          <dt>Moderated caucus</dt><dd>Short, timed speeches on a sub-topic, called on by the chair. Typically 30 to 90 seconds each.</dd>
+          <dt>Unmoderated caucus</dt><dd>Free lobbying time. Blocs form here and working papers get written.</dd>
+          <dt>Chit</dt><dd>A note passed between delegates through the admin staff. Keep it diplomatic.</dd>
+          <dt>Placard</dt><dd>Your country or party name card. Raise it to speak or vote.</dd>
+          <dt>Draft resolution</dt><dd>The final document, with preambulatory and operative clauses, put to a vote.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= HOST ================= -->
+<div class="page" data-page="host" hidden>
+  <div class="wrap page-hero">
+    <div class="sticker ph-sticker ph-stamp" data-sticker="stamp"></div>
+    <span class="eyebrow">Host / list MUN</span>
+    <h1>Put your conference on the map</h1>
+    <p>Add your listing with your social handles and it appears on Browse for every visitor. Only you can remove what you list.</p>
+  </div>
+  <section class="block">
+    <div class="wrap host">
+      <div>
+        <p class="status-line" id="hostStatus"><span class="dot off"></span>Connecting to the database…</p>
+        <h2 style="font-size:1.5rem;margin-bottom:8px">Before you list</h2>
+        <ul>
+          <li>Give the fee in ₹ per delegate, including GST.</li>
+          <li>List committees separated by commas.</li>
+          <li>Pick Online for IST-timed virtual conferences.</li>
+          <li>The registration deadline must fall on or before day one.</li>
+          <li>Add Instagram or X as an @handle; other platforms as full links.</li>
+        </ul>
+        <div class="mine-box">
+          <h3>Your listings</h3>
+          <div id="myListings"></div>
+        </div>
+      </div>
+      <form class="host-form" id="hostForm" novalidate>
+        <div class="field full"><label for="h-name">Conference name</label><input id="h-name" placeholder="e.g. Riverside Model UN 2027"></div>
+        <div class="field"><label for="h-city">City</label><input id="h-city" placeholder="e.g. Lucknow"></div>
+        <div class="field"><label for="h-format">Format</label><select id="h-format"><option>Offline</option><option>Online</option><option>Hybrid</option></select></div>
+        <div class="field"><label for="h-start">Starts</label><input id="h-start" type="date"></div>
+        <div class="field"><label for="h-end">Ends</label><input id="h-end" type="date"></div>
+        <div class="field"><label for="h-deadline">Registration deadline</label><input id="h-deadline" type="date"></div>
+        <div class="field"><label for="h-fee">Delegate fee (₹)</label><input id="h-fee" type="number" min="0" step="50" placeholder="0 for free"></div>
+        <div class="field full"><label for="h-comm">Committees</label><textarea id="h-comm" placeholder="UNSC, UNHRC, AIPPM, Lok Sabha"></textarea></div>
+        <fieldset class="full socials-set">
+          <legend>Social media &amp; contact (optional)</legend>
+          <div class="field"><label for="h-ig">Instagram</label><input id="h-ig" placeholder="@yourmun or link" autocomplete="off"></div>
+          <div class="field"><label for="h-x">X / Twitter</label><input id="h-x" placeholder="@yourmun or link" autocomplete="off"></div>
+          <div class="field"><label for="h-li">LinkedIn</label><input id="h-li" placeholder="https://linkedin.com/company/…" autocomplete="off"></div>
+          <div class="field"><label for="h-wa">WhatsApp group or channel</label><input id="h-wa" placeholder="https://chat.whatsapp.com/…" autocomplete="off"></div>
+          <div class="field"><label for="h-yt">YouTube</label><input id="h-yt" placeholder="https://youtube.com/@…" autocomplete="off"></div>
+          <div class="field"><label for="h-web">Website / registration page</label><input id="h-web" placeholder="https://…" autocomplete="off"></div>
+          <div class="field full" style="grid-column:1/-1"><label for="h-mail">Contact email</label><input id="h-mail" type="email" placeholder="secretariat@yourmun.in" autocomplete="off"></div>
+        </fieldset>
+        <p class="form-msg full" id="formMsg" aria-live="polite"></p>
+        <div class="full"><button class="btn" type="submit" id="hostSubmit">List my MUN</button></div>
+        <p class="muted full" id="hostNote"></p>
+      </form>
+    </div>
+  </section>
+</div>
+<!-- ================= ADMIN ================= -->
+<div class="page" data-page="admin" hidden>
+  <div class="wrap page-hero">
+    <div class="sticker ph-sticker ph-gavel" data-sticker="gavel"></div>
+    <span class="eyebrow">Admin desk</span>
+    <h1>Run the Sabha</h1>
+    <p>Admins can delete any listing, Tea post or comment, and add or remove other admins. Sign in with the email that's on the admin list.</p>
+  </div>
+  <section class="block">
+    <div class="wrap admin-grid">
+      <div class="panel" id="adminOut">
+        <h2>Admin sign-in</h2>
+        <form id="adminLogin" class="panel" style="padding:0;border:0" novalidate>
+          <div class="field"><label for="a-email">Email</label><input id="a-email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+          <div class="row-btns">
+            <button class="btn" type="submit" id="magicLink">Email me a sign-in link</button>
+          </div>
+          <p class="form-msg" id="adminMsg" aria-live="polite"></p>
+        </form>
+        <p class="muted">We email you a one-time link. No password needed.</p>
+      </div>
+      <div class="panel" id="adminIn" hidden>
+        <h2>Signed in</h2>
+        <p style="margin:0"><b id="adminWho"></b></p>
+        <span class="role no" id="adminRole">Checking…</span>
+        <p class="muted" id="notAdminNote" hidden>This email isn't on the admin list. Ask an existing admin to add it, then sign in again.</p>
+        <p class="muted" id="adminTips" hidden>Delete buttons now appear on every listing, post and comment across the site.</p>
+        <div class="row-btns"><button class="btn ghost" type="button" id="adminSignOut">Sign out</button></div>
+      </div>
+      <div class="panel" id="teamBox" hidden>
+        <h2>Admin team</h2>
+        <div id="teamList"></div>
+        <form class="inline-form" id="addAdmin" novalidate>
+          <input id="a-new" type="email" placeholder="collaborator@example.com" aria-label="New admin email" autocomplete="off">
+          <button class="btn" type="submit">Add admin</button>
+        </form>
+        <p class="form-msg" id="teamMsg" aria-live="polite"></p>
+        <p class="muted">New admins sign in on this page with "Email me a sign-in link".</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>MUN Sabha · Indian circuit finder. Sample conferences are marked as demo listings.</span>
+    <nav aria-label="Footer"><a href="#home">Home</a><a href="#browse">Browse</a><a href="#tea">Tea Vlog</a><a href="#guide">Guide</a><a href="#host">Host</a><a href="#admin">Admin</a></nav>
+  </div>
+</footer>
+
+<dialog id="detail" aria-labelledby="dTitle"></dialog>
+<dialog id="shortlist" class="drawer" aria-labelledby="slTitle"></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+/* ---------- Stickers (original SVG art) ---------- */
+function starPoints(cx,cy,n,ro,ri){let p=[];for(let i=0;i<n*2;i++){const r=i%2?ri:ro,a=Math.PI*i/n-Math.PI/2;p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1))}return p.join(' ')}
+let ringN=0;
+const STICKERS={
+  globe:()=>{const id='ring'+(ringN++);return `<svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="64" fill="#86BEF2" stroke="#fff" stroke-width="8"/>
+    <defs><path id="${id}" d="M70,70 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/></defs>
+    <text font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800" font-size="12.5" letter-spacing="2.2" fill="#0C2748"><textPath href="#${id}">HONOURABLE DELEGATE ✦ HONOURABLE DELEGATE ✦</textPath></text>
+    <circle cx="70" cy="70" r="30" fill="#fff"/><circle cx="70" cy="70" r="26" fill="none" stroke="#0C2748" stroke-width="3"/>
+    <path d="M44 70h52M70 44c9 8 9 44 0 52M70 44c-9 8-9 44 0 52M48 57h44M48 83h44" fill="none" stroke="#0C2748" stroke-width="2.5"/></svg>`},
+  order:()=>`<svg viewBox="0 0 190 120"><path d="M20 10h150a14 14 0 0 1 14 14v52a14 14 0 0 1-14 14H70l-30 24 6-24H20A14 14 0 0 1 6 76V24A14 14 0 0 1 20 10z" fill="#F07467" stroke="#fff" stroke-width="9" stroke-linejoin="round"/>
+    <text x="95" y="46" text-anchor="middle" font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800" font-size="22" fill="#fff">POINT OF</text>
+    <text x="95" y="74" text-anchor="middle" font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800" font-size="26" fill="#0C2748">ORDER!</text></svg>`,
+  chai:()=>`<svg viewBox="0 0 120 140"><g stroke="#fff" stroke-width="9" stroke-linejoin="round"><path d="M18 52h84l-12 72a8 8 0 0 1-8 7H38a8 8 0 0 1-8-7z" fill="#E08A4F"/><path d="M14 44h92v12H14z" fill="#F5B337"/></g>
+    <path d="M18 52h84l-12 72a8 8 0 0 1-8 7H38a8 8 0 0 1-8-7z" fill="#E08A4F"/><rect x="14" y="44" width="92" height="12" rx="3" fill="#F5B337"/>
+    <path d="M27 76h66" stroke="#B9652F" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>
+    <path d="M44 34c-6-8 6-12 0-22M60 34c-6-8 6-12 0-22M76 34c-6-8 6-12 0-22" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+    <path d="M44 34c-6-8 6-12 0-22M60 34c-6-8 6-12 0-22M76 34c-6-8 6-12 0-22" fill="none" stroke="#0C2748" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="60" y="104" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="17" fill="#fff">chai?</text></svg>`,
+  star:()=>`<svg viewBox="0 0 150 150"><polygon points="${starPoints(75,75,12,70,54)}" fill="#A897F0" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+    <text x="75" y="68" text-anchor="middle" font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800" font-size="17" fill="#0C2748">BEST</text>
+    <text x="75" y="88" text-anchor="middle" font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800" font-size="15" fill="#0C2748">DELEGATE</text></svg>`,
+  placard:()=>`<svg viewBox="0 0 180 120"><g stroke="#fff" stroke-width="9" stroke-linejoin="round"><path d="M14 18h152v66H14z" fill="#53C4A2"/><path d="M80 84h20l6 26H74z" fill="#0C2748"/></g>
+    <rect x="14" y="18" width="152" height="66" fill="#53C4A2"/><path d="M80 84h20l6 26H74z" fill="#0C2748"/>
+    <text x="90" y="42" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="700" font-size="11" letter-spacing="2" fill="#0C2748">DELEGATE OF</text>
+    <text x="90" y="72" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="28" fill="#fff">INDIA</text></svg>`,
+  gavel:()=>`<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#F5B337" stroke="#fff" stroke-width="8"/>
+    <g transform="rotate(-35 60 60)"><rect x="34" y="32" width="52" height="22" rx="6" fill="#0C2748"/><rect x="30" y="35" width="8" height="16" rx="3" fill="#0C2748"/><rect x="82" y="35" width="8" height="16" rx="3" fill="#0C2748"/><rect x="55" y="52" width="10" height="44" rx="4" fill="#0C2748"/></g>
+    <rect x="30" y="88" width="60" height="9" rx="4" fill="#fff" opacity=".85"/></svg>`,
+  stamp:()=>`<svg viewBox="0 0 190 84"><rect x="6" y="6" width="178" height="72" rx="10" fill="#fff"/><rect x="12" y="12" width="166" height="60" rx="7" fill="none" stroke="#E0544A" stroke-width="4"/><rect x="18" y="18" width="154" height="48" rx="4" fill="none" stroke="#E0544A" stroke-width="1.5"/>
+    <text x="95" y="51" text-anchor="middle" font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800" font-size="24" letter-spacing="2" fill="#E0544A">MOTION PASSED</text></svg>`,
+  vibe:()=>`<svg viewBox="0 0 170 74"><rect x="5" y="5" width="160" height="64" rx="32" fill="#F6A6C8" stroke="#fff" stroke-width="8"/>
+    <text x="85" y="33" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-weight="700" font-size="15" fill="#0C2748">diplomacy is</text>
+    <text x="85" y="54" text-anchor="middle" font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800" font-size="18" fill="#0C2748">A VIBE ✦</text></svg>`
+};
+document.querySelectorAll('[data-sticker]').forEach(el=>{
+  el.innerHTML=STICKERS[el.dataset.sticker](); el.setAttribute('aria-hidden','true');
+  let sx,sy,ox=0,oy=0;
+  el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);el.classList.add('dragging');sx=e.clientX-ox;sy=e.clientY-oy});
+  el.addEventListener('pointermove',e=>{if(!el.classList.contains('dragging'))return;ox=e.clientX-sx;oy=e.clientY-sy;el.style.translate=ox+'px '+oy+'px'});
+  const end=()=>el.classList.remove('dragging');
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+});
+
+/* ---------- Conference data (sample listings) ---------- */
+const BASE=[
+ {id:'yamuna',name:'Yamuna Model UN',city:'Delhi NCR',venue:'New Delhi',format:'Offline',start:'2026-12-19',end:'2026-12-21',deadline:'2026-12-10',fee:1800,level:'College',committees:['UNSC','UNHRC','AIPPM','Lok Sabha','IPC (Press)'],c:'#86BEF2'},
+ {id:'marine',name:'Marine Drive MUN',city:'Mumbai',venue:'South Mumbai',format:'Offline',start:'2027-01-09',end:'2027-01-11',deadline:'2026-12-22',fee:2200,level:'Open',committees:['UNGA DISEC','UNSC','Crisis: JCC','IPC (Press)'],c:'#F6A6C8'},
+ {id:'deccan',name:'Deccan Diplomats Summit',city:'Bengaluru',venue:'Indiranagar + online',format:'Hybrid',start:'2027-01-16',end:'2027-01-17',deadline:'2027-01-02',fee:1400,level:'College',first:true,committees:['UNEP','WHO','ECOSOC','AIPPM'],c:'#53C4A2'},
+ {id:'pinkcity',name:'Pink City MUN',city:'Jaipur',venue:'C-Scheme',format:'Offline',start:'2026-12-26',end:'2026-12-27',deadline:'2026-12-14',fee:1200,level:'School',first:true,committees:['UNGA SOCHUM','Lok Sabha','Historic UNSC (1971)'],c:'#F6A6C8'},
+ {id:'backwaters',name:'Backwaters MUN',city:'Kochi',venue:'Kakkanad',format:'Offline',start:'2027-02-06',end:'2027-02-07',deadline:'2027-01-20',fee:999,level:'School',committees:['UNHRC','UNEP','IPC (Press)'],c:'#53C4A2'},
+ {id:'brahmaputra',name:'Brahmaputra Youth Assembly',city:'Guwahati',venue:'Dispur',format:'Offline',start:'2027-01-23',end:'2027-01-24',deadline:'2027-01-08',fee:0,level:'Open',first:true,committees:['UNGA DISEC','AIPPM','Lok Sabha'],c:'#F5B337'},
+ {id:'malwa',name:'Malwa MUN',city:'Indore',venue:'Vijay Nagar',format:'Offline',start:'2026-12-20',end:'2026-12-21',deadline:'2026-12-07',fee:1100,level:'School',committees:['UNSC','Lok Sabha','WHO'],c:'#A897F0'},
+ {id:'hooghly',name:'Hooghly Model UN',city:'Kolkata',venue:'Salt Lake',format:'Offline',start:'2027-02-13',end:'2027-02-15',deadline:'2027-01-28',fee:1900,level:'College',committees:['UNSC','Crisis: Cabinet','AIPPM','IPC (Press)'],c:'#86BEF2'},
+ {id:'charminar',name:'Charminar MUN',city:'Hyderabad',venue:'Gachibowli + online',format:'Hybrid',start:'2027-01-30',end:'2027-01-31',deadline:'2027-01-15',fee:1500,level:'College',committees:['ECOSOC','UNHRC','Rajya Sabha'],c:'#F5B337'},
+ {id:'sahyadri',name:'Sahyadri MUN',city:'Pune',venue:'Kothrud',format:'Offline',start:'2027-03-06',end:'2027-03-07',deadline:'2027-02-15',fee:1600,level:'College',committees:['UNSC','UNODC','AIPPM'],c:'#53C4A2'},
+ {id:'sector17',name:'Sector 17 Assembly',city:'Chandigarh',venue:'Sector 17',format:'Offline',start:'2027-02-20',end:'2027-02-21',deadline:'2027-02-05',fee:1300,level:'School',first:true,committees:['Lok Sabha','UNGA DISEC','IPC (Press)'],c:'#F6A6C8'},
+ {id:'sabarmati',name:'Sabarmati MUN',city:'Ahmedabad',venue:'Navrangpura',format:'Offline',start:'2027-01-02',end:'2027-01-03',deadline:'2026-12-18',fee:1000,level:'School',committees:['UNEP','AIPPM','WHO'],c:'#A897F0'},
+ {id:'doon',name:'Doon Valley MUN',city:'Dehradun',venue:'Rajpur Road',format:'Offline',start:'2027-03-13',end:'2027-03-15',deadline:'2027-02-25',fee:2500,level:'School',committees:['UNSC','Historic Crisis','UNHRC','IPC (Press)'],c:'#86BEF2'},
+ {id:'upperlake',name:'Upper Lake MUN',city:'Bhopal',venue:'Shyamla Hills',format:'Offline',start:'2027-02-27',end:'2027-02-28',deadline:'2027-02-10',fee:800,level:'School',first:true,committees:['Lok Sabha','UNGA SOCHUM'],c:'#53C4A2'},
+ {id:'marina',name:'Marina Model UN',city:'Chennai',venue:'Besant Nagar',format:'Offline',start:'2027-01-23',end:'2027-01-25',deadline:'2027-01-05',fee:2000,level:'College',committees:['UNSC','UNHRC','Crisis: JCC','IPC (Press)'],c:'#F5B337'},
+ {id:'istsummit',name:'Circuit IST Online Summit',city:'Online (IST)',venue:'Zoom, 10:00–18:00 IST',format:'Online',start:'2026-12-12',end:'2026-12-13',deadline:'2026-12-09',fee:0,level:'Open',first:true,committees:['UNGA DISEC','WHO','AIPPM'],c:'#A897F0'},
+ {id:'weekend',name:'Weekend Caucus Online',city:'Online (IST)',venue:'Google Meet, 14:00 IST',format:'Online',start:'2027-01-10',end:'2027-01-10',deadline:'2027-01-07',fee:499,level:'Open',first:true,committees:['UNHRC','UNEP'],c:'#F6A6C8'},
+ {id:'cybercity',name:'Cyber City MUN',city:'Delhi NCR',venue:'Gurugram + online',format:'Hybrid',start:'2027-02-06',end:'2027-02-07',deadline:'2027-01-22',fee:1700,level:'College',committees:['UNSC','Crisis: Futuristic','AIPPM'],c:'#86BEF2'}
+];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let saved=new Set(store.get('munsabha-shortlist',[]));
+// Set to false to hide the 18 demo conferences once real listings come in
+const SHOW_SAMPLES=true;
+let listings=[];
+const all=()=>[...listings,...(SHOW_SAMPLES?BASE:[])];
+
+const DAY=864e5;
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const daysLeft=s=>Math.round((parse(s)-today())/DAY);
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtD=s=>{const d=parse(s);return d.getDate()+' '+MON[d.getMonth()]};
+const fmtRange=(a,b)=>!b||a===b?fmtD(a)+' '+parse(a).getFullYear():fmtD(a)+' – '+fmtD(b)+' '+parse(b).getFullYear();
+const rupee=n=>n===0?'Free':'₹'+n.toLocaleString('en-IN');
+const isDesi=c=>c.committees.some(x=>/AIPPM|Lok Sabha|Rajya Sabha/.test(x));
+const dlText=n=>n<0?'Closed':n===0?'Today':n===1?'1 day':n+' days';
+
+/* ---------- Router ---------- */
+const PAGES=['home','browse','tea','guide','host','admin'];
+let firstRoute=true;
+function route(){
+  let h=location.hash.slice(1),post=null;
+  if(h.startsWith('post-')){post=h.slice(5);h='tea'}
+  if(!PAGES.includes(h))h='home';
+  document.querySelectorAll('[data-page]').forEach(p=>p.hidden=p.dataset.page!==h);
+  document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  const names={home:'Home',browse:'Browse MUNs',tea:'Tea Vlog',guide:'Delegate Guide',host:'Host / List MUN',admin:'Admin'};
+  document.title='MUN Sabha · '+names[h];
+  if(post){pendingPost=post;focusPost()}
+  else if(!firstRoute)window.scrollTo(0,0);
+  firstRoute=false;
+}
+window.addEventListener('hashchange',route);
+
+/* ---------- Browse state ---------- */
+const state={q:'',city:'',format:'',chips:new Set(),sort:'deadline'};
+function cityOptions(){
+  const counts={};all().forEach(c=>counts[c.city]=(counts[c.city]||0)+1);
+  return `<option value="">All Indian cities (${all().length})</option>`+
+    Object.keys(counts).sort((a,b)=>a.startsWith('Online')?1:b.startsWith('Online')?-1:a.localeCompare(b)).map(c=>`<option value="${esc(c)}">${esc(c)} (${counts[c]})</option>`).join('');
+}
+function fillCities(){['city','hcity'].forEach(id=>{const el=$(id),cur=el.value;el.innerHTML=cityOptions();el.value=cur})}
+function filtered(){
+  const q=state.q.trim().toLowerCase();
+  let list=all().filter(c=>{
+    if(q&&!(c.name+' '+c.city+' '+c.venue+' '+c.committees.join(' ')+' '+c.level).toLowerCase().includes(q))return false;
+    if(state.city&&c.city!==state.city)return false;
+    if(state.format&&c.format!==state.format)return false;
+    const dl=daysLeft(c.deadline);
+    if(state.chips.has('soon')&&!(dl>=0&&dl<=14))return false;
+    if(state.chips.has('online')&&c.format==='Offline')return false;
+    if(state.chips.has('free')&&c.fee!==0)return false;
+    if(state.chips.has('budget')&&!(c.fee<1500))return false;
+    if(state.chips.has('desi')&&!isDesi(c))return false;
+    if(state.chips.has('first')&&!c.first)return false;
+    return true;
+  });
+  return sortList(list,state.sort);
+}
+function sortList(list,how){
+  const closedLast=(a,b)=>(daysLeft(a.deadline)<0)-(daysLeft(b.deadline)<0);
+  const by={deadline:(a,b)=>parse(a.deadline)-parse(b.deadline),date:(a,b)=>parse(a.start)-parse(b.start),fee:(a,b)=>a.fee-b.fee}[how];
+  return list.sort((a,b)=>closedLast(a,b)||by(a,b));
+}
+function badgeFor(c){
+  const dl=daysLeft(c.deadline);
+  if(c.owner&&c.owner===uid)return['mine','Your listing'];
+  if(c.owner&&daysLeft(c.deadline)>=0&&c.createdAt>Date.now()-3*DAY)return['first','New listing'];
+  if(dl<0)return['closed','Reg. closed'];
+  if(dl<=10)return['soon','Closing soon!'];
+  if(c.fee===0)return['free','Free entry'];
+  if(c.first)return['first','1st-timer friendly'];
+  return null;
+}
+const heartSvg='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 5C19 15.6 12 20 12 20z" stroke-linejoin="round"/></svg>';
+function card(c){
+  const d=parse(c.start),b=badgeFor(c),dl=daysLeft(c.deadline);
+  return `<article class="card">
+    ${b?`<span class="badge ${b[0]}">${b[1]}</span>`:''}
+    <div class="card-top">
+      <div class="date" style="--c:${esc(c.c||'#86BEF2')}"><b>${d.getDate()}</b><small>${MON[d.getMonth()]} ’${String(d.getFullYear()).slice(2)}</small></div>
+      <div style="min-width:0"><h3>${esc(c.name)}</h3><div class="where">${esc(c.city)}${c.venue?' · '+esc(c.venue):''} · ${esc(c.format)}</div></div>
+    </div>
+    <div class="tags">${c.committees.map(x=>`<span class="tag${/AIPPM|Sabha/.test(x)?' desi':''}">${esc(x)}</span>`).join('')}</div>
+    ${socialPills(c,false)}
+    <div class="facts">
+      <div><span class="k">Delegate fee</span><b>${rupee(c.fee)}</b></div>
+      <div><span class="k">Deadline</span><b>${fmtD(c.deadline)}</b> <span class="days${dl>=0&&dl<=7?' hot':''}">${dlText(dl)}</span></div>
+    </div>
+    <div class="card-actions">
+      <button class="btn ghost" type="button" data-open="${esc(c.id)}">View details</button>
+      <button class="heart" type="button" data-save="${esc(c.id)}" aria-pressed="${saved.has(c.id)}" aria-label="${saved.has(c.id)?'Remove from':'Add to'} shortlist">${heartSvg}</button>
+      ${canRemove(c)?`<button class="heart unlist" type="button" data-unlist="${esc(c.id)}" aria-label="Remove this listing" title="Remove listing">${trashSvg}</button>`:''}
+    </div>
+  </article>`;
+}
+function render(){
+  const list=filtered();
+  $('grid').innerHTML=list.length?list.map(card).join(''):`<div class="empty" style="grid-column:1/-1"><b>No conferences match yet</b>Try another city, or clear a quick filter.</div>`;
+  $('resultCount').textContent=`${list.length} conference${list.length===1?'':'s'} found`;
+  $('clearAll').hidden=!(state.q||state.city||state.format||state.chips.size);
+  $('featured').innerHTML=sortList(all().filter(c=>daysLeft(c.deadline)>=0),'deadline').slice(0,3).map(card).join('');
+}
+function renderSnapshot(){
+  const a=all(),open=a.filter(c=>daysLeft(c.deadline)>=0);
+  $('stActive').textContent=open.length;
+  $('stCities').textContent=new Set(a.filter(c=>c.format!=='Online').map(c=>c.city)).size;
+  $('stComm').textContent=new Set(a.flatMap(c=>c.committees)).size;
+  $('stBudget').textContent=a.filter(c=>c.fee<1500).length;
+  const next=open.sort((x,y)=>parse(x.deadline)-parse(y.deadline)).slice(0,4);
+  $('deadlines').innerHTML=next.map(c=>{const n=daysLeft(c.deadline);return `<li><button type="button" data-open="${esc(c.id)}">${esc(c.name)}</button><span class="days${n<=7?' hot':''}">${dlText(n)}</span></li>`}).join('')||'<li>No open deadlines right now.</li>';
+}
+function renderCount(bump){const el=$('slCount');el.textContent=saved.size;if(bump){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}}
+function syncInputs(){
+  $('q').value=state.q;$('city').value=state.city;$('format').value=state.format;
+  document.querySelectorAll('[data-chip]').forEach(b=>b.setAttribute('aria-pressed',state.chips.has(b.dataset.chip)));
+}
+
+/* ---------- Browse events ---------- */
+$('heroSearch').addEventListener('submit',e=>{e.preventDefault();state.q=$('hq').value;state.city=$('hcity').value;state.format=$('hformat').value;syncInputs();render();location.hash='browse'});
+document.querySelectorAll('[data-quick]').forEach(b=>b.addEventListener('click',()=>{state.chips=new Set([b.dataset.quick]);syncInputs();render();location.hash='browse'}));
+$('q').addEventListener('input',()=>{state.q=$('q').value;render()});
+$('city').addEventListener('change',()=>{state.city=$('city').value;render()});
+$('format').addEventListener('change',()=>{state.format=$('format').value;render()});
+$('sort').addEventListener('change',()=>{state.sort=$('sort').value;render()});
+document.querySelectorAll('[data-chip]').forEach(b=>b.addEventListener('click',()=>{
+  const k=b.dataset.chip;state.chips.has(k)?state.chips.delete(k):state.chips.add(k);syncInputs();render();
+}));
+$('clearAll').addEventListener('click',()=>{state.q=state.city=state.format='';state.chips.clear();syncInputs();render()});
+
+document.addEventListener('click',e=>{
+  const o=e.target.closest('[data-open]');if(o){openDetail(o.dataset.open);return}
+  const s=e.target.closest('[data-save]');if(s){toggleSave(s.dataset.save);return}
+  const r=e.target.closest('[data-remove]');if(r){toggleSave(r.dataset.remove);openShortlist();return}
+});
+function toggleSave(id){
+  const c=all().find(x=>x.id===id);
+  if(saved.has(id)){saved.delete(id);toast('Removed from shortlist')}else{saved.add(id);toast('Added '+(c?c.name:'')+' to shortlist')}
+  store.set('munsabha-shortlist',[...saved]);renderCount(true);render();
+  if($('detail').open)openDetail(id);
+}
+function summary(c){return `${c.name}\n${fmtRange(c.start,c.end)} · ${c.city}${c.venue?' ('+c.venue+')':''} · ${c.format}\nFee: ${rupee(c.fee)} · Deadline: ${fmtD(c.deadline)}\nCommittees: ${c.committees.join(', ')}`}
+async function copy(text,msg){try{await navigator.clipboard.writeText(text);toast(msg);return true}catch(e){toast('Copy is blocked here. Select the text instead.');return false}}
+function openDetail(id){
+  const c=all().find(x=>x.id===id);if(!c)return;const dl=daysLeft(c.deadline),dlg=$('detail');
+  dlg.innerHTML=`<div class="dlg-head"><div><span class="eyebrow">${esc(c.level||'Open')} conference · ${esc(c.format)}</span><h2 id="dTitle" style="margin-top:6px">${esc(c.name)}</h2><div class="where">${esc(c.city)}${c.venue?' · '+esc(c.venue):''}</div></div><button class="x" type="button" aria-label="Close" data-close>×</button></div>
+  <div class="dlg-body">
+    <div class="facts">
+      <div><span class="k">Dates</span><b>${fmtRange(c.start,c.end)}</b></div>
+      <div><span class="k">Delegate fee</span><b>${rupee(c.fee)}</b></div>
+      <div><span class="k">Deadline</span><b>${fmtD(c.deadline)}</b> <small>(${dlText(dl)}${dl>=0?' left':''})</small></div>
+    </div>
+    <div><span class="eyebrow">Committees</span><div class="tags" style="margin-top:8px">${c.committees.map(x=>`<span class="tag${/AIPPM|Sabha/.test(x)?' desi':''}">${esc(x)}</span>`).join('')}</div></div>
+    <p style="margin:0;color:var(--ink-2);font-size:.93rem">${isDesi(c)?'Includes Indian parliamentary committees, so brush up on party positions and current bills.':'UN-format committees. Prepare a position paper per agenda.'} ${c.first?'Organisers mark this one as friendly to first-time delegates.':''}</p>
+    ${socialPills(c,true)?`<div><span class="eyebrow">Follow &amp; contact</span><div style="margin-top:8px">${socialPills(c,true)}</div></div>`:''}
+    ${c.owner?`<p class="muted">Listed by the organisers on MUN Sabha.</p>`:''}
+    <div class="dlg-actions">
+      <button class="btn" type="button" data-save="${esc(c.id)}">${saved.has(c.id)?'Remove from shortlist':'Add to shortlist'}</button>
+      <button class="btn ghost" type="button" id="copyOne">Copy details</button>
+      ${canRemove(c)?`<button class="btn ghost danger" type="button" data-unlist="${esc(c.id)}">Remove listing</button>`:''}
+    </div>
+  </div>`;
+
+  dlg.querySelector('#copyOne').addEventListener('click',()=>copy(summary(c),'Details copied'));
+  if(!dlg.open)dlg.showModal();
+}
+function openShortlist(){
+  const dlg=$('shortlist'),items=all().filter(c=>saved.has(c.id));
+  dlg.innerHTML=`<div class="dlg-head"><div><span class="eyebrow">Your picks</span><h2 id="slTitle" style="margin-top:6px">Shortlist</h2></div><button class="x" type="button" aria-label="Close" data-close>×</button></div>
+  <div class="dlg-body">${items.length?items.map(c=>`<div class="sl-item"><div><b>${esc(c.name)}</b><small>${esc(c.city)} · ${rupee(c.fee)} · deadline ${fmtD(c.deadline)}</small></div><button class="x" type="button" data-remove="${esc(c.id)}" aria-label="Remove ${esc(c.name)}">×</button></div>`).join('')+
+   `<button class="btn" type="button" id="copyAll">Copy shortlist</button>`:
+   `<div class="empty"><b>Nothing saved yet</b>Tap the heart on any conference to keep it here.</div>`}</div>`;
+  const ca=dlg.querySelector('#copyAll');if(ca)ca.addEventListener('click',()=>copy(items.map(summary).join('\n\n'),'Shortlist copied'));
+  if(!dlg.open)dlg.showModal();
+}
+$('openShortlist').addEventListener('click',openShortlist);
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()}));
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+
+/* ---------- Host form, socials and owner-only removal ---------- */
+const SOCIALS=[['ig','Instagram'],['li','LinkedIn'],['x','X / Twitter'],['wa','WhatsApp'],['yt','YouTube'],['web','Website']];
+const safeUrl=u=>typeof u==='string'&&u.length<=300&&/^https:\/\/[^\s"'<>]+$/i.test(u)?u:'';
+const isEmail=v=>typeof v==='string'&&v.length<=120&&/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(v);
+function socialUrl(kind,raw){
+  const v=raw.trim();if(!v)return'';
+  if(kind==='mail')return isEmail(v)?v:null;
+  const handle=v.replace(/^@/,'');
+  if(/^https:\/\//i.test(v))return safeUrl(v)||null;
+  if(/^http:\/\//i.test(v))return safeUrl('https://'+v.slice(7))||null;
+  if(kind==='ig'&&/^[\w.]{1,30}$/.test(handle))return 'https://instagram.com/'+handle;
+  if(kind==='x'&&/^\w{1,15}$/.test(handle))return 'https://x.com/'+handle;
+  if(/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(v))return safeUrl('https://'+v)||null;
+  return null;
+}
+const linkSvg='<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
+const mailSvg='<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>';
+const trashSvg='<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
+function socialPills(c,full){
+  const s=c.socials||{},items=SOCIALS.filter(([k])=>safeUrl(s[k]));
+  const mail=full&&isEmail(s.mail);
+  if(!items.length&&!mail)return'';
+  return `<div class="socials">${items.map(([k,l])=>`<a class="soc" href="${esc(safeUrl(s[k]))}" target="_blank" rel="noopener noreferrer">${linkSvg}${l}</a>`).join('')}${mail?`<button class="soc" type="button" data-copymail="${esc(s.mail)}" title="Copy email">${mailSvg}${esc(s.mail)}</button>`:''}</div>`;
+}
+const canRemove=c=>!!c.owner&&!!uid&&(c.owner===uid||isAdmin);
+
+$('hostForm').addEventListener('submit',async e=>{
+  e.preventDefault();const msg=$('formMsg'),v=id=>$(id).value.trim();
+  const err=t=>{msg.className='form-msg full err';msg.textContent=t};
+  if(!sb||!uid||!canWrite){err('The database isn’t connected, so listings can’t be saved yet.');return}
+  const name=v('h-name'),city=v('h-city'),start=v('h-start'),deadline=v('h-deadline'),fee=v('h-fee');
+  if(!name||!city||!start||!deadline||fee===''){err('Fill in name, city, start date, deadline and fee to list your MUN.');return}
+  if(parse(deadline)>parse(start)){err('The registration deadline should fall on or before the start date.');return}
+  const end=v('h-end');if(end&&parse(end)<parse(start)){err('The end date should be on or after the start date.');return}
+  const socials={};
+  for(const [k,l] of [...SOCIALS,['mail','Contact email']]){
+    const raw=$('h-'+k).value;if(!raw.trim())continue;
+    const u=socialUrl(k,raw);if(!u){err(`Check the ${l} entry. Use a full https:// link${k==='ig'||k==='x'?', or an @handle':''}${k==='mail'?' (a valid email address)':''}.`);return}
+    socials[k]=u;
+  }
+  const fmt=v('h-format');
+  const row={name:name.slice(0,90),city:fmt==='Online'?'Online (IST)':city.slice(0,60),venue:fmt==='Online'?city.slice(0,80):'',format:fmt,
+    start_date:start,end_date:end||start,deadline,fee:Math.max(0,Math.round(Number(fee)||0)),
+    committees:(v('h-comm')||'General Assembly').split(',').map(s=>s.trim().slice(0,40)).filter(Boolean).slice(0,8),socials};
+  const btn=$('hostSubmit');btn.disabled=true;
+  try{
+    const {error}=await sb.from('listings').insert(row);if(error)throw error;
+    await loadAll();
+    e.target.reset();msg.className='form-msg full ok';msg.textContent='';msg.append(`Listed. ${row.name} is now on `);
+    const a=document.createElement('a');a.href='#browse';a.textContent='Browse MUNs';msg.append(a,' for everyone.');
+    toast('Motion passed: listing added');
+  }catch(ex){writeFailed(ex);err('Your listing was not saved.')}
+  finally{btn.disabled=!canWrite}
+});
+function renderMine(){
+  const box=$('myListings');if(!box)return;
+  const m=listings.filter(c=>c.owner&&c.owner===uid);
+  box.innerHTML=m.length?m.map(c=>`<div class="sl-item"><div style="min-width:0"><b>${esc(c.name)}</b><small>${esc(c.city)} · ${fmtRange(c.start,c.end)}</small></div><button class="btn ghost danger" type="button" data-unlist="${esc(c.id)}">Remove</button></div>`).join('')
+    :'<p class="muted">You haven’t listed a conference from this browser yet. Listings you add show up here, and only you can remove them.</p>';
+}
+async function unlist(id){
+  const c=listings.find(x=>x.id===id);if(!c||!canRemove(c))return;
+  try{
+    const {data,error}=await sb.from('listings').delete().eq('id',id).select('id');if(error)throw error;
+    if(!data||!data.length){toast('Only the person who listed it, or an admin, can remove this.');return}
+    if(saved.delete(id)){store.set('munsabha-shortlist',[...saved]);renderCount(false)}
+    if($('detail').open)$('detail').close();
+    await loadAll();toast('Listing removed');
+  }catch(ex){writeFailed(ex)}
+}
+document.addEventListener('click',e=>{
+  const u=e.target.closest('[data-unlist]');
+  if(u){
+    if(u.dataset.confirm!=='1'){u.dataset.confirm='1';const old=u.innerHTML;u.innerHTML='Tap again to remove';u.classList.add('confirming');
+      setTimeout(()=>{if(u.isConnected&&u.dataset.confirm==='1'){u.dataset.confirm='';u.innerHTML=old;u.classList.remove('confirming')}},3000);return}
+    unlist(u.dataset.unlist);return;
+  }
+  const m=e.target.closest('[data-copymail]');if(m){copy(m.dataset.copymail,'Email copied')}
+});
+
+/* ---------- Guide ---------- */
+const COMMS=[
+ {n:'UNGA (DISEC, SOCHUM)',l:1,d:'Large committees with many delegates and broad agendas. The best place for a first conference: plenty of speaking slots and room to learn procedure.'},
+ {n:'UNEP, WHO, ECOSOC',l:2,d:'Specialised bodies with technical agendas such as climate finance or pandemic preparedness. Research depth matters more than speed.'},
+ {n:'UNHRC',l:2,d:'Debate on human rights situations. Expect sharp exchanges and careful wording in resolutions.'},
+ {n:'IPC (International Press Corps)',l:2,d:'You report on other committees as a journalist or photographer. Good for writers who want a different view of the conference.'},
+ {n:'Lok Sabha / Rajya Sabha',l:3,d:'Indian parliamentary simulation. You represent an MP, so know your party line, the bill under debate and the Speaker’s procedure.'},
+ {n:'AIPPM',l:3,d:'All India Political Parties Meet. Fast, loud and opinionated. You represent a political figure and defend their record on current issues.'},
+ {n:'UNSC & crisis committees',l:4,d:'Small rooms, veto powers and live updates from the crisis team. Best once you have a few conferences behind you.'}
+];
+$('committees').innerHTML=COMMS.map(c=>`<div class="committee"><h3>${c.n}</h3><span class="lvl" role="img" aria-label="Intensity ${c.l} of 4">${[1,2,3,4].map(i=>`<i class="${i<=c.l?'on':''}"></i>`).join('')}</span><p>${c.d}</p></div>`).join('');
+
+/* =====================================================================
+   DATABASE SETTINGS — paste your two Supabase values here
+   Project URL:     Supabase > Project Settings > Data API  (https://xxxx.supabase.co)
+   Publishable key: Supabase > Project Settings > API Keys  (starts with sb_publishable_)
+   Never paste the secret key (sb_secret_...) here.
+   ===================================================================== */
+const SUPABASE_URL='https://cnplidwnbmfbbsuxfgvq.supabase.co';
+const SUPABASE_ANON_KEY='PASTE_YOUR_PUBLISHABLE_KEY_HERE';
+
+let isAdmin=false,isAnon=true,userEmail='';
+const cameFromLink=/access_token=|error_description=/.test(location.hash);
+let sb=null,uid=null,canWrite=false,openComments=new Set(),pendingPost=null;
+const tea={posts:[],likes:[],comments:[]};
+const NAME_KEY='munsabha-name';
+let myName=store.get(NAME_KEY,'');
+const SB_URL=SUPABASE_URL.trim().replace(/\/rest\/v1\/?$/,'').replace(/\/$/,'');
+const configured=()=>/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(SB_URL)&&SUPABASE_ANON_KEY.trim().length>30&&!/^sb_secret_/.test(SUPABASE_ANON_KEY.trim());
+function setStatus(on,text){['teaStatus','hostStatus'].forEach(id=>{const s=$(id);s.innerHTML=`<span class="dot${on?'':' off'}"></span>`;s.append(text)})}
+const isDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(parse(s));
+const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+const ts=v=>{const t=Date.parse(v);return isNaN(t)?0:t};
+function mapListing(r){
+  if(!r||!isDate(r.start_date)||!isDate(r.deadline))return null;
+  return {id:String(r.id),owner:r.owner,name:str(r.name,90)||'Untitled MUN',city:str(r.city,60)||'India',venue:str(r.venue,80),
+    format:['Offline','Online','Hybrid'].includes(r.format)?r.format:'Offline',start:r.start_date,end:isDate(r.end_date)?r.end_date:r.start_date,deadline:r.deadline,
+    fee:Math.max(0,Number(r.fee)||0),level:'Open',committees:(Array.isArray(r.committees)?r.committees:[]).filter(s=>typeof s==='string').map(s=>s.slice(0,40)).slice(0,8),
+    c:'#A897F0',socials:r.socials&&typeof r.socials==='object'?r.socials:{},createdAt:ts(r.created_at)};
+}
+async function loadAll(){
+  const [l,p,c,k]=await Promise.all([
+    sb.from('listings').select('*').order('created_at',{ascending:false}).limit(500),
+    sb.from('posts').select('*').order('created_at',{ascending:false}).limit(300),
+    sb.from('comments').select('*').order('created_at',{ascending:true}).limit(3000),
+    sb.from('likes').select('post_id,user_id').limit(10000)
+  ]);
+  const bad=[l,p,c,k].find(x=>x.error);if(bad)throw bad.error;
+  listings=(l.data||[]).map(mapListing).filter(Boolean);
+  tea.posts=(p.data||[]).map(r=>({id:String(r.id),title:str(r.title,90),body:str(r.body,2000),cover:str(r.cover,24),tag:str(r.tag,30),color:str(r.color,12),author:r.author,authorName:str(r.author_name,40),createdAt:ts(r.created_at)}));
+  const ids=new Set(tea.posts.map(x=>x.id));
+  tea.comments=(c.data||[]).filter(r=>ids.has(String(r.post_id))).map(r=>({id:String(r.id),post:String(r.post_id),text:str(r.body,500),by:r.author,byName:str(r.author_name,40),createdAt:ts(r.created_at)}));
+  tea.likes=(k.data||[]).filter(r=>ids.has(String(r.post_id))).map(r=>({post:String(r.post_id),by:r.user_id}));
+  rebuild();
+}
+function rebuild(){fillCities();renderSnapshot();render();renderMine();renderTea()}
+let reloadTimer;function scheduleReload(){clearTimeout(reloadTimer);reloadTimer=setTimeout(()=>loadAll().catch(()=>{}),400)}
+
+/* ---------- Tea Vlog ---------- */
+const COLORS={marigold:'var(--marigold)',coral:'var(--coral)',mint:'var(--mint)',sky:'var(--sky)',lilac:'var(--lilac)',pink:'var(--pink)'};
+const TAGS=['Conference recap','Prep tips','Committee tea','First-timer story',"Chair's corner"];
+function ago(ms){const s=Math.max(1,Math.round((Date.now()-ms)/1000));if(s<60)return'just now';const m=Math.round(s/60);if(m<60)return m+'m ago';const h=Math.round(m/60);if(h<24)return h+'h ago';const d=Math.round(h/24);if(d<30)return d+'d ago';return new Date(ms).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}
+const ICON={
+  heart:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 5C19 15.6 12 20 12 20z"/></svg>',
+  chat:'<svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
+  share:'<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>',
+  trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>'
+};
+const who=(id,name)=>id&&id===uid?'You':(name||'A delegate');
+function renderTea(){
+  const posts=[...tea.posts].sort((a,b)=>b.createdAt-a.createdAt);
+  $('brewing').hidden=posts.length>0;
+  const feed=$('feed');
+  const drafts={};feed.querySelectorAll('[data-cform] input').forEach(i=>{if(i.value)drafts[i.closest('[data-cform]').dataset.cform]=i.value});
+  const focused=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('[data-cform]')?.dataset.cform;
+  const names=[];
+  feed.innerHTML=posts.map(p=>{
+    const likes=tea.likes.filter(l=>l.post===p.id),liked=likes.some(l=>l.by===uid);
+    const cmts=tea.comments.filter(c=>c.post===p.id).sort((a,b)=>a.createdAt-b.createdAt);
+    const expanded=openComments.has(p.id),shown=expanded?cmts:cmts.slice(-2);
+    const canDel=uid&&(p.author===uid||isAdmin);
+    names.push(who(p.author,p.authorName));
+    return `<article class="tpost" id="post-${esc(p.id)}">
+      <div class="cover" style="--c:${COLORS[p.color]||COLORS.marigold}"><span>${esc(p.cover||p.title)}</span></div>
+      <div class="body">
+        <div class="byline"><span><b data-n="${names.length-1}"></b> · ${ago(p.createdAt)}</span></div>
+        <span class="ptag">${esc(TAGS.includes(p.tag)?p.tag:'Conference recap')}</span>
+        <h3>${esc(p.title)}</h3>
+        <p class="text">${esc(p.body)}</p>
+      </div>
+      <div class="actions">
+        <button class="act${liked?' liked':''}" type="button" data-like="${esc(p.id)}" aria-pressed="${liked}" aria-label="${liked?'Unlike':'Like'}">${ICON.heart}<span class="n">${likes.length}</span><span>Like${likes.length===1?'':'s'}</span></button>
+        <button class="act" type="button" data-cmts="${esc(p.id)}">${ICON.chat}<span class="n">${cmts.length}</span><span>Comment${cmts.length===1?'':'s'}</span></button>
+        <button class="act" type="button" data-share="${esc(p.id)}">${ICON.share}<span>Share</span></button>
+        ${canDel?`<button class="act del" type="button" data-del="${esc(p.id)}" aria-label="Delete post">${ICON.trash}</button>`:''}
+      </div>
+      <div class="comments">
+        ${cmts.length>shown.length?`<button class="more-cmts" type="button" data-cmts="${esc(p.id)}">View all ${cmts.length} comments</button>`:''}
+        ${shown.map(c=>{names.push(who(c.by,c.byName));return `<div class="cmt"><div class="bubble"><b><span data-n="${names.length-1}"></span><small>${ago(c.createdAt)}</small>${uid&&(c.by===uid||isAdmin)?`<button class="delc" type="button" data-delc="${esc(c.id)}" aria-label="Delete comment">Delete</button>`:''}</b>${esc(c.text)}</div></div>`}).join('')}
+        ${!cmts.length?'<p class="muted" style="padding-top:12px">No comments yet. Start the caucus.</p>':''}
+        ${canWrite?`<form class="cmt-form" data-cform="${esc(p.id)}"><input maxlength="500" placeholder="Add to the tea as ${esc(myName||'A delegate')}…" aria-label="Comment on ${esc(p.title)}"><button class="btn" type="submit">Post</button></form>`:''}
+      </div>
+    </article>`;
+  }).join('');
+  feed.querySelectorAll('[data-n]').forEach(el=>el.textContent=names[+el.dataset.n]);
+  for(const [pid,val] of Object.entries(drafts)){const i=feed.querySelector(`[data-cform="${CSS.escape(pid)}"] input`);if(i)i.value=val}
+  if(focused){const i=feed.querySelector(`[data-cform="${CSS.escape(focused)}"] input`);if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
+  focusPost();
+}
+function focusPost(){
+  if(!pendingPost)return;const el=document.getElementById('post-'+pendingPost);
+  if(el&&!el.closest('[hidden]')){el.scrollIntoView({block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');pendingPost=null}
+}
+function writeFailed(e){
+  const m=(e&&e.message)||'';
+  if(/row-level security|permission/i.test(m))toast('The database refused that. You can only change your own entries.');
+  else if(/check constraint/i.test(m))toast('That entry is too long or missing something. Shorten it and try again.');
+  else toast('That did not save. Check your connection and try again.');
+  console.error(e);
+}
+function applyWriteState(){
+  ['t-name','t-title','t-cover','t-tag','t-body','teaSubmit','hostSubmit'].forEach(id=>{const el=$(id);if(el)el.disabled=!canWrite});
+  document.querySelectorAll('[name="t-color"]').forEach(r=>r.disabled=!canWrite);
+  $('addYours').hidden=!canWrite;
+  if(!canWrite){
+    $('teaNote').textContent='Posting opens once the database is connected.';
+    $('hostNote').textContent='Listing opens once the database is connected.';
+  }else{
+    $('teaNote').textContent='Your post shows the name you enter. Only this browser can delete it.';
+    $('hostNote').textContent='Your listing is tied to this browser, so only you can remove it. Clearing your browser data removes that ability.';
+  }
+  renderTea();
+}
+const needWrite=()=>{if(!sb||!uid||!canWrite){toast('The database isn’t connected yet.');return true}return false};
+
+$('feed').addEventListener('click',async e=>{
+  const like=e.target.closest('[data-like]');
+  if(like){if(needWrite())return;const id=like.dataset.like,liked=tea.likes.some(l=>l.post===id&&l.by===uid);
+    // optimistic
+    tea.likes=liked?tea.likes.filter(l=>!(l.post===id&&l.by===uid)):[...tea.likes,{post:id,by:uid}];renderTea();
+    try{const r=liked?await sb.from('likes').delete().eq('post_id',id).eq('user_id',uid):await sb.from('likes').insert({post_id:id});if(r.error)throw r.error}
+    catch(err){writeFailed(err)}finally{scheduleReload()}
+    return}
+  const cm=e.target.closest('[data-cmts]');
+  if(cm){const id=cm.dataset.cmts;if(cm.classList.contains('more-cmts'))openComments.add(id);else openComments.has(id)?openComments.delete(id):openComments.add(id);
+    renderTea();const inp=document.querySelector(`[data-cform="${CSS.escape(id)}"] input`);if(inp)inp.focus();return}
+  const sh=e.target.closest('[data-share]');
+  if(sh){const p=tea.posts.find(x=>x.id===sh.dataset.share);if(!p)return;
+    try{history.replaceState(null,'','#post-'+p.id)}catch(err){}
+    const link=location.href;
+    const text=`"${p.title}" on the MUN Sabha Tea Vlog\n\n${p.body.length>200?p.body.slice(0,200)+'…':p.body}\n\nRead it: ${link}`;
+    if(navigator.share){try{await navigator.share({title:p.title,text:`"${p.title}" on the MUN Sabha Tea Vlog`,url:link});return}catch(err){if(err&&err.name==='AbortError')return}}
+    copy(text,'Link copied. Paste it anywhere to share.');return}
+  const del=e.target.closest('[data-del]');
+  if(del){
+    if(del.dataset.confirm!=='1'){del.dataset.confirm='1';del.innerHTML='<span>Tap again to delete</span>';setTimeout(()=>{if(del.isConnected){del.dataset.confirm='';del.innerHTML=ICON.trash}},3000);return}
+    try{const {data,error}=await sb.from('posts').delete().eq('id',del.dataset.del).select('id');if(error)throw error;
+      if(!data||!data.length){toast('Only the person who posted it, or an admin, can delete this.');return}
+      await loadAll();toast('Post deleted')}catch(err){writeFailed(err)}
+    return;
+  }
+  const dc=e.target.closest('[data-delc]');
+  if(dc){try{const {data,error}=await sb.from('comments').delete().eq('id',dc.dataset.delc).select('id');if(error)throw error;
+    if(!data||!data.length){toast('Only the person who wrote it, or an admin, can delete this.');return}
+    await loadAll();toast('Comment deleted')}catch(err){writeFailed(err)}}
+});
+$('feed').addEventListener('submit',async e=>{
+  const f=e.target.closest('[data-cform]');if(!f)return;e.preventDefault();if(needWrite())return;
+  const inp=f.querySelector('input'),text=inp.value.trim();if(!text)return;
+  inp.value='';openComments.add(f.dataset.cform);
+  try{const {error}=await sb.from('comments').insert({post_id:f.dataset.cform,author_name:(myName||'A delegate').slice(0,40),body:text.slice(0,500)});if(error)throw error;await loadAll()}
+  catch(err){inp.value=text;writeFailed(err)}
+});
+$('addYours').addEventListener('click',()=>{($('t-name').value?$('t-title'):$('t-name')).focus();$('composer').scrollIntoView({block:'nearest'})});
+$('t-name').value=myName;
+$('t-name').addEventListener('change',()=>{myName=$('t-name').value.trim().slice(0,40);store.set(NAME_KEY,myName);renderTea()});
+$('composer').addEventListener('submit',async e=>{
+  e.preventDefault();const msg=$('teaMsg');
+  if(needWrite())return;
+  const name=$('t-name').value.trim(),title=$('t-title').value.trim(),body=$('t-body').value.trim();
+  if(!name||!title||!body){msg.className='form-msg err';msg.textContent='Add your name, a title and a few lines before posting.';return}
+  myName=name.slice(0,40);store.set(NAME_KEY,myName);
+  const row={author_name:myName,title:title.slice(0,90),body:body.slice(0,2000),cover:$('t-cover').value.trim().slice(0,24),tag:$('t-tag').value,color:(document.querySelector('[name="t-color"]:checked')||{}).value||'marigold'};
+  $('teaSubmit').disabled=true;
+  try{const {data,error}=await sb.from('posts').insert(row).select('id').single();if(error)throw error;
+    ['t-title','t-cover','t-body'].forEach(id=>$(id).value='');
+    msg.className='form-msg ok';msg.textContent='Poured! Your post is live for everyone.';pendingPost=data&&data.id;await loadAll();setTimeout(()=>msg.textContent='',3500)}
+  catch(err){writeFailed(err);msg.className='form-msg err';msg.textContent='Your post was not saved.'}
+  finally{$('teaSubmit').disabled=!canWrite}
+});
+
+/* ---------- Admin team ---------- */
+async function refreshRole(session){
+  isAnon=!session||session.user.is_anonymous===true||!session.user.email;
+  userEmail=isAnon?'':String(session.user.email||'').toLowerCase();
+  isAdmin=false;
+  if(!isAnon&&sb){try{const {data,error}=await sb.rpc('is_admin');if(!error)isAdmin=data===true}catch(e){}}
+  $('adminChip').hidden=!isAdmin;
+  renderAdmin();rebuild();
+}
+function renderAdmin(){
+  $('adminOut').hidden=!isAnon;$('adminIn').hidden=isAnon;
+  if(!isAnon){$('adminWho').textContent=userEmail;const r=$('adminRole');r.textContent=isAdmin?'Admin':'Not an admin';r.className='role '+(isAdmin?'yes':'no')}
+  $('notAdminNote').hidden=isAnon||isAdmin;$('adminTips').hidden=!isAdmin;
+  $('teamBox').hidden=!isAdmin;
+  if(isAdmin)loadTeam();
+}
+async function loadTeam(){
+  const {data,error}=await sb.from('admins').select('email,added_at').order('added_at',{ascending:true});
+  if(error){$('teamList').textContent='Couldn’t load the team. Did you run supabase-admin.sql?';return}
+  $('teamList').innerHTML=(data||[]).map(r=>`<div class="sl-item"><div style="min-width:0"><b>${esc(r.email)}</b><small>${ts(r.added_at)?'Admin since '+new Date(ts(r.added_at)).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'Admin'}</small></div>${r.email===userEmail?'<span class="muted">You</span>':`<button class="btn ghost danger" type="button" data-rmadmin="${esc(r.email)}">Remove</button>`}</div>`).join('');
+}
+const amsg=(id,t,ok)=>{const m=$(id);m.className='form-msg '+(ok?'ok':'err');m.textContent=t};
+$('adminLogin').addEventListener('submit',e=>{e.preventDefault();sendMagic()});
+async function sendMagic(){
+  if(!sb){amsg('adminMsg','The database isn’t connected yet.');return}
+  const email=$('a-email').value.trim().toLowerCase();
+  if(!isEmail(email)){amsg('adminMsg','Enter your email first, then tap "Email me a sign-in link".');return}
+  const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
+  if(error){amsg('adminMsg','Couldn’t send the link: '+error.message);return}
+  amsg('adminMsg','Check your inbox for a sign-in link from Supabase. Open it on this device.',true);
+}
+$('adminSignOut').addEventListener('click',async()=>{
+  await sb.auth.signOut();
+  try{const r=await sb.auth.signInAnonymously();if(r.error)throw r.error;uid=r.data.session.user.id;await refreshRole(r.data.session)}catch(e){uid=null;canWrite=false;await refreshRole(null);applyWriteState()}
+  await loadAll().catch(()=>{});toast('Signed out');
+});
+$('addAdmin').addEventListener('submit',async e=>{
+  e.preventDefault();const email=$('a-new').value.trim().toLowerCase();
+  if(!isEmail(email)){amsg('teamMsg','Enter a valid email address.');return}
+  const {error}=await sb.from('admins').insert({email,added_by:userEmail});
+  if(error){amsg('teamMsg',/duplicate/i.test(error.message)?'That email is already an admin.':'Couldn’t add: '+error.message);return}
+  $('a-new').value='';amsg('teamMsg',email+' is now an admin. Tell them to sign in here with the email link.',true);loadTeam();
+});
+$('teamList').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-rmadmin]');if(!b)return;
+  if(b.dataset.confirm!=='1'){b.dataset.confirm='1';b.textContent='Tap again to remove';b.classList.add('confirming');setTimeout(()=>{if(b.isConnected){b.dataset.confirm='';b.textContent='Remove';b.classList.remove('confirming')}},3000);return}
+  const {error}=await sb.from('admins').delete().eq('email',b.dataset.rmadmin);
+  if(error){amsg('teamMsg','Couldn’t remove: '+error.message);return}
+  amsg('teamMsg','Removed from the admin team.',true);loadTeam();
+});
+
+async function start(){
+  if(!configured()){
+    setStatus(false,'Database not connected yet. Paste your Supabase URL and key at the top of the script, then upload again.');
+    canWrite=false;applyWriteState();rebuild();return;
+  }
+  if(!window.supabase||!window.supabase.createClient){setStatus(false,'Couldn’t load the database library. Check your internet connection and refresh.');applyWriteState();return}
+  sb=window.supabase.createClient(SB_URL,SUPABASE_ANON_KEY.trim());
+  setStatus(false,'Connecting to the database…');
+  let signInProblem='';
+  try{
+    let {data:{session}}=await sb.auth.getSession();
+    if(!session){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error;session=r.data.session}
+    uid=session.user.id;canWrite=true;
+    await refreshRole(session);
+    if(cameFromLink&&!isAnon)location.hash='admin';
+  }catch(e){canWrite=false;signInProblem='Reading only: turn on "Allow anonymous sign-ins" in Supabase (Authentication > Sign In / Providers).';console.error(e)}
+  try{
+    await loadAll();
+    setStatus(canWrite,canWrite?'Live. Everyone visiting sees the same listings and posts.':signInProblem);
+  }catch(e){setStatus(false,'Couldn’t load data. Did you run supabase-setup.sql? ('+((e&&e.message)||'unknown error')+')');console.error(e)}
+  applyWriteState();
+  const ch=sb.channel('munsabha-live');
+  ['listings','posts','comments','likes'].forEach(t=>ch.on('postgres_changes',{event:'*',schema:'public',table:t},scheduleReload));
+  ch.subscribe();
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')scheduleReload()});
+}
+
+/* ---------- Boot ---------- */
+fillCities();renderSnapshot();render();renderCount(false);route();renderTea();
+start();
+setInterval(()=>{if(!document.querySelector('[data-page="tea"]').hidden&&tea.posts.length)renderTea()},60000);
+</script>
+</body>
+</html>
